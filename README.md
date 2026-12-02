@@ -94,6 +94,6 @@ The screenshot below was captured from the local browser run with fictional demo
 
 ![Alumni dashboard](docs/alumni-dashboard.png)
 
-### Single-origin Vercel deployment
+### Live hosting
 
-The included Vercel function serves the Express API at the frontend's /api paths. For this deployment mode, leave VITE_API_URL unset. Set DATABASE_URL and JWT_SECRET as sensitive production variables in Vercel, run database migrations, and redeploy. FRONTEND_ORIGIN may be set to the canonical site origin. The API returns HTTP 503 while required configuration is missing.
+The public Vercel origin forwards /api requests to the Express service on Render. Render follows the main branch of venuyelumala-dev/alumni-connect and connects to Neon. The alternative Vercel function entrypoint remains available for installations that configure a local-function rewrite and the required server secrets. The landing page's interactive demo and the private recommendation API import the same matcher from shared/matching.js.

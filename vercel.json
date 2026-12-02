@@ -5,7 +5,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "/api/entry?__route=:path*"
+      "destination": "https://alumni-connect-campus-api-9b9518.onrender.com/api/:path*"
     },
     {
       "source": "/((?!api/).*)",

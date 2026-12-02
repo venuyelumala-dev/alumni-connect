@@ -6,7 +6,7 @@ import bcrypt from "bcryptjs";
 import request from "supertest";
 import { createApp } from "../src/app.js";
 import { schema } from "../src/db.js";
-import { rankMentors } from "../src/matching.js";
+import { rankMentors } from "../../shared/matching.js";
 
 const password = randomBytes(24).toString("hex");
 const connectionString = process.env.TEST_DATABASE_URL;

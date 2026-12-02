@@ -16,7 +16,7 @@ import {
   verified,
   word,
 } from "./http.js";
-import { rankMentors } from "./matching.js";
+import { rankMentors } from "../../shared/matching.js";
 
 const fields = "p.user_id,p.branch,p.graduation,p.domain,p.goal,p.company,p.job,p.experience,p.interests,p.preferences,p.available,p.capacity,p.skills";
 export const profile = (db, userId) =>

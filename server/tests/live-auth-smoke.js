@@ -10,6 +10,11 @@ const browser = await chromium.launch({executablePath:binary,args:["--no-sandbox
 let token;
 try {
   const page = await browser.newPage();
+  await page.goto(origin);
+  await page.getByRole("button", { name: "Cloud", exact: true }).click();
+  await page.locator(".rank-row").first().getByText("Maya Patel").waitFor();
+  await page.getByRole("button", { name: "Frontend", exact: true }).click();
+  await page.locator(".rank-row").first().getByText("Daniel Kim").waitFor();
   await page.goto(origin + "/register");
   await page.getByLabel("Full name").fill("Authentication Test");
   await page.getByLabel("Email address").fill(email);
@@ -29,6 +34,7 @@ try {
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button",{name:"Sign in",exact:true}).click();
   await page.getByRole("heading",{name:"Overview",exact:true}).waitFor();
+  await page.getByRole("heading",{name:"Your mentor matches"}).waitFor();
   await page.reload();
   await page.getByRole("heading",{name:"Overview",exact:true}).waitFor();
   const checks=["/alumni/recommendations","/knowledge/resource?q=postgresql&page=1","/mentorship"];

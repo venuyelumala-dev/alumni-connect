@@ -34,6 +34,7 @@ import { AdminList, AdminStats } from "./admin";
 import { ContentDetails, ContentEditor, Knowledge } from "./knowledge";
 import { Availability, Mentorship, MentorshipDetails } from "./mentorship";
 import { Avatar, Directory, Heading, MentorDetails, Profile } from "./profiles";
+import { MatchPreview } from "./match-preview";
 import "./styles.css";
 
 function Brand() {
@@ -69,9 +70,9 @@ function Landing({ about = false, user }) {
                 "Knowledge that stays with campus."
               ) : (
                 <>
-                  Your next step
+                  Find a mentor
                   <br />
-                  starts with <em>connection.</em>
+                  for your <em>next step.</em>
                 </>
               )}
             </h1>
@@ -95,22 +96,7 @@ function Landing({ about = false, user }) {
               )}
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="orbit orbit-a" />
-            <div className="orbit orbit-b" />
-            <div className="hero-cap">
-              <GraduationCap size={82} strokeWidth={1.4} />
-            </div>
-            <div className="art-float top">
-              <Users size={22} />
-            </div>
-            <div className="art-float bottom">
-              <BookOpen size={23} />
-            </div>
-            <div className="art-float side">
-              <CalendarDays size={21} />
-            </div>
-          </div>
+          <MatchPreview />
         </section>
         <section className="public-features">
           <h2>Built for every stage of your career</h2>
@@ -297,6 +283,9 @@ function Shell({ user, onUser }) {
 }
 function Dashboard({ user }) {
   const state = useLoad(user.role === "admin" ? null : "/mentorship");
+  const recommendations = useLoad(
+    user.role === "student" ? "/alumni/recommendations" : null,
+  );
   if (user.role === "admin") return <AdminStats />;
   const student = user.role === "student";
   return (
@@ -358,6 +347,67 @@ function Dashboard({ user }) {
           </div>
         )}
       </Load>
+      <section className="work-panels">
+        {student && (
+          <section className="card">
+            <h2>Your mentor matches</h2>
+            <Load state={recommendations}>
+              {(matches) =>
+                matches.length ? (
+                  matches.slice(0, 3).map((m) => (
+                    <Link
+                      className="workspace-row"
+                      to={"/alumni/" + m.user_id}
+                      key={m.user_id}
+                    >
+                      <Avatar name={m.name} />
+                      <span>
+                        <strong>{m.name}</strong>
+                        <small>{m.domain}</small>
+                      </span>
+                      <b>{m.score}%</b>
+                    </Link>
+                  ))
+                ) : (
+                  <p>No mentors are available right now.</p>
+                )
+              }
+            </Load>
+            <Link to="/profile">Edit matching preferences →</Link>
+          </section>
+        )}
+        <section className="card">
+          <h2>Mentorship activity</h2>
+          <Load state={state}>
+            {(items) =>
+              items.length ? (
+                items.slice(0, 4).map((m) => (
+                  <Link
+                    key={m.id}
+                    className="workspace-row"
+                    to={"/mentorship/" + m.id}
+                  >
+                    <span>
+                      <strong>
+                        {m.student === user.id ? m.mentor_name : m.student_name}
+                      </strong>
+                      <small>{m.note}</small>
+                    </span>
+                    <b>{m.status}</b>
+                  </Link>
+                ))
+              ) : (
+                <p>
+                  {student
+                    ? "Choose a mentor and send a request to start tracking your sessions."
+                    : "Student requests will appear here when they arrive."}
+                </p>
+              )
+            }
+          </Load>
+          <Link to="/mentorship">Open mentorship workspace →</Link>
+        </section>
+      </section>
       <h2>Explore your network</h2>
       <div className="grid">
         {knowledge.map(([url, label, Icon]) => (

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: alumni-connect-api
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
